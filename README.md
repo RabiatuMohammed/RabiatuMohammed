@@ -1,7 +1,7 @@
 ![Detection Engineering](banner.png)
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3500&pause=1200&color=22D3EE&center=true&vCenter=true&width=640&lines=I+write+and+tune+detections+in+Microsoft+Sentinel;103+rows+for+one+leaver+%E2%86%92+one+clear+alert;Is+the+log+source+actually+sending%3F;Open+to+roles+in+the+UK%2C+Ireland+and+Europe" alt="I write and tune detections in Microsoft Sentinel" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3500&pause=1200&color=22D3EE&center=true&vCenter=true&width=640&lines=I+test+whether+Sentinel+detections+actually+fire;Every+detection+here+has+a+date+it+last+worked;Contained+a+lab+PHI+exfiltration+in+55+minutes;Open+to+detection+engineering+roles+and+contract+work" alt="I test whether Sentinel detections actually fire" />
 </p>
 
 <p align="center">
@@ -23,7 +23,15 @@ SecurityEngineers
 I came to security from psychology and health care management. I start with what could go wrong for the people involved, then go and look for it in the logs.
 
 > [!NOTE]
-> **Working on now:** the Binance hack (October 2026). Mapping each stage of the attack to Microsoft telemetry and writing a detection for each.
+> **Working on now:** dating and re-testing every detection in my lab for the evidence ledger below, starting with DET-LEAVER-02.
+
+### My first 30 days on your team
+
+| When | What I'd do | What you'd have |
+|---|---|---|
+| Week 1 | Check which log sources have gone quiet, and list every analytics rule that depends on them | A list of rules that cannot fire today, and why |
+| Weeks 2 to 3 | Test the ten rules that matter most against controlled activity | Which of them actually fire, with the evidence |
+| Week 4 | Hand over a dated evidence ledger and the tests behind it | A record the team keeps current, so nobody has to assume |
 
 ### How I build a detection
 
@@ -60,7 +68,7 @@ When did each detection last actually fire in my lab? This table ages on its own
 | Oct 2026 | Silent source rule (DA-02) | Hourly rule with its own allowed silence per table. 0 alerts across 50 simulated runs on current data. |
 | Nov 2026 | Leaver account re-enabled (DET-LEAVER-02) | Fired on the re-enable, two minutes before the test account signed in, and showed who re-enabled it. |
 | Nov 2026 | Leaver sign-ins since leave date (INV-03) | Hunting query anchored on each person's leave date, after a suggestion from UriShay (CyberSnap). |
-| Nov 2026 | PHI bulk download (DET-PHI-01) | First version missed 4 of 5 attack cases. The rewrite catches all 5, and the playbook revoked the test account's sessions 55 minutes after the download with no manual step. |
+| Nov 2026 | PHI bulk download (DET-PHI-01) | First version caught 0 of 4 attacker scenarios in the harness. The rewrite catches all 4, and the playbook revoked the test account's sessions 55 minutes after the download with no manual step. |
 | In progress | Binance hack exercise | One detection per attack stage. |
 
 <details>
@@ -136,6 +144,10 @@ A rule can be switched on and look healthy while the table it reads has stopped 
 Full rule: [DA-02-critical-log-source-silent.kql](https://github.com/RabiatuMohammed/sentinel-detections/blob/main/assurance/DA-02-critical-log-source-silent.kql)
 
 </details>
+
+### Break my detection
+
+Think one of my detections misses an attack, or alerts on something harmless? [Open a Break my detection issue](https://github.com/RabiatuMohammed/sentinel-detections/issues/new?template=break-my-detection.yml). If you're right, your scenario goes into the test harness, the rule gets fixed or the gap gets documented, and you get the credit.
 
 ### Latest writing
 
