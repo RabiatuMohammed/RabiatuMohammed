@@ -1,0 +1,28 @@
+name: Evidence ledger
+
+on:
+  schedule:
+    - cron: "15 5 * * *"
+  push:
+    paths: ["ledger.json", ".github/scripts/ledger.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python .github/scripts/ledger.py
+      - name: Commit if the table changed
+        run: |
+          if git diff --quiet README.md; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update evidence ledger ages"
+          git push

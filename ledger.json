@@ -1,0 +1,8 @@
+[
+  {"id": "DET-PHI-01", "name": "PHI bulk download from an unfamiliar network", "proven": "2026-11-24",
+   "what": "Two live runs: alert, incident and sessions revoked with no manual step",
+   "evidence": "https://github.com/RabiatuMohammed/sentinel-detections/tree/main/docs/DET-PHI-01"},
+  {"id": "DET-LEAVER-02", "name": "Leaver account re-enabled", "proven": "2026-11-01",
+   "what": "Fired on the re-enable, two minutes before the test account signed in",
+   "evidence": "https://github.com/RabiatuMohammed/sentinel-detections#catching-the-re-enable-not-just-the-sign-in"}
+]

@@ -38,6 +38,19 @@ flowchart LR
     F --> G[Scheduled rule<br/>+ health check]
 ```
 
+### Evidence ledger
+
+When did each detection last actually fire in my lab? This table ages on its own: a GitHub Action recalculates it every morning from [`ledger.json`](ledger.json).
+
+<!-- LEDGER:START -->
+| Detection | Last proven | Age | Status | What happened |
+|---|---|---|---|---|
+| [DET-PHI-01](https://github.com/RabiatuMohammed/sentinel-detections/tree/main/docs/DET-PHI-01) PHI bulk download from an unfamiliar network | 24 Nov 2026 | 7 days | **Current** | Two live runs: alert, incident and sessions revoked with no manual step |
+| [DET-LEAVER-02](https://github.com/RabiatuMohammed/sentinel-detections#catching-the-re-enable-not-just-the-sign-in) Leaver account re-enabled | 01 Nov 2026 | 30 days | **Current** | Fired on the re-enable, two minutes before the test account signed in |
+
+<sub>Updated automatically 01 Dec 2026. Current: proven in the last 30 days. Re-test due: 31 to 90. Stale: over 90.</sub>
+<!-- LEDGER:END -->
+
 ### Detection log
 
 | When | What | Result |
@@ -45,7 +58,36 @@ flowchart LR
 | Oct 2026 | Leaver account sign-in detection | First version returned 103 rows for one leaver. Now it raises one alert with the sign-ins, apps and IPs in it. |
 | Oct 2026 | Data-source health checks | Found 3 of 6 log sources silent for 30 days with no error anywhere. 4 of 10 rules could not fire. |
 | Oct 2026 | Silent source rule (DA-02) | Hourly rule with its own allowed silence per table. 0 alerts across 50 simulated runs on current data. |
+| Nov 2026 | Leaver account re-enabled (DET-LEAVER-02) | Fired on the re-enable, two minutes before the test account signed in, and showed who re-enabled it. |
+| Nov 2026 | Leaver sign-ins since leave date (INV-03) | Hunting query anchored on each person's leave date, after a suggestion from UriShay (CyberSnap). |
+| Nov 2026 | PHI bulk download (DET-PHI-01) | First version missed 4 of 5 attack cases. The rewrite catches all 5, and the playbook revoked the test account's sessions 55 minutes after the download with no manual step. |
 | In progress | Binance hack exercise | One detection per attack stage. |
+
+<details>
+<summary><b>See the chain: PHI bulk download, detected and contained</b></summary>
+
+<br/>
+
+An attacker with a stolen session pulls patient files out of SharePoint or OneDrive. The rule counts distinct files from addresses the user has never signed in from, and a playbook revokes the sessions on a High alert. Lab run, 24 November 2026 (West Africa Time):
+
+```mermaid
+sequenceDiagram
+    participant U as Test account (VPN)
+    participant S as Sentinel
+    participant P as Playbook
+    participant E as Entra ID
+    U->>S: 06:11 downloads 60 synthetic patient files
+    Note over S: 06:21 audit records arrive
+    S->>S: 07:06 hourly rule raises High alert
+    S->>P: 07:07 automation rule starts playbook
+    P->>E: revoke sign-in sessions
+    E-->>P: 200, sessions revoked
+    Note over U,E: 55 minutes from download to containment
+```
+
+Try the rule with the nine test-harness users in your browser: [securescalesystems.com/work/phi-exfiltration](https://www.securescalesystems.com/work/phi-exfiltration). Full write-up, rule, playbook and evidence: [DET-PHI-01](https://github.com/RabiatuMohammed/sentinel-detections/tree/main/detections/DET-PHI-01-phi-bulk-download).
+
+</details>
 
 <details>
 <summary><b>See the query: leaver account still signing in</b></summary>
