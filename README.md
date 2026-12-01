@@ -1,7 +1,7 @@
 ![Detection Engineering](banner.png)
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3500&pause=1200&color=22D3EE&center=true&vCenter=true&width=640&lines=I+test+whether+Sentinel+detections+actually+fire;Every+detection+here+has+a+date+it+last+worked;Contained+a+lab+PHI+exfiltration+in+55+minutes;Open+to+detection+engineering+roles+and+contract+work" alt="I test whether Sentinel detections actually fire" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3500&pause=1200&color=22D3EE&center=true&vCenter=true&width=640&lines=I+test+whether+Sentinel+detections+actually+fire;Every+detection+here+has+a+date+it+last+worked;Contained+a+lab+PHI+exfiltration+in+55+minutes;Open+to+detection+engineering+and+cloud+security+roles" alt="I test whether Sentinel detections actually fire" />
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@ SecurityEngineers
           Stack  = "Microsoft Sentinel, Defender XDR, Entra ID, KQL",
           Focus  = "Fewer, better alerts, and log sources that actually arrive",
           Base   = "Abuja, Nigeria",
-          OpenTo = "Detection engineering roles and contract work"
+          OpenTo = "Detection engineering and cloud security roles, and contract work"
 ```
 
 Two of my contributions have been reviewed and merged into Microsoft's own [Azure-Sentinel](https://github.com/Azure/Azure-Sentinel) repository: a new hunting query and a MITRE mapping fix.
