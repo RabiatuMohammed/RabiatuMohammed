@@ -20,6 +20,8 @@ SecurityEngineers
           OpenTo = "UK, Ireland, Netherlands, Germany, Luxembourg"
 ```
 
+Two of my contributions have been reviewed and merged into Microsoft's own [Azure-Sentinel](https://github.com/Azure/Azure-Sentinel) repository: a new hunting query and a MITRE mapping fix.
+
 I came to security from psychology and health care management. I start with what could go wrong for the people involved, then go and look for it in the logs.
 
 > [!NOTE]
@@ -63,6 +65,8 @@ When did each detection last actually fire in my lab? This table ages on its own
 
 | When | What | Result |
 |---|---|---|
+| Dec 2026 | **Accepted by Microsoft:** hunting query for sign-ins after an employee's termination date | Reviewed and merged into Microsoft's [Azure-Sentinel](https://github.com/Azure/Azure-Sentinel/pull/15666) repository. Adapted from INV-03. |
+| Nov 2026 | **Accepted by Microsoft:** MITRE T1078.004 added to an existing Sentinel analytics rule | Merged into [Azure-Sentinel](https://github.com/Azure/Azure-Sentinel/pull/15633), rule version 2.1.4 to 2.1.5. |
 | Oct 2026 | Leaver account sign-in detection | First version returned 103 rows for one leaver. Now it raises one alert with the sign-ins, apps and IPs in it. |
 | Oct 2026 | Data-source health checks | Found 3 of 6 log sources silent for 30 days with no error anywhere. 4 of 10 rules could not fire. |
 | Oct 2026 | Silent source rule (DA-02) | Hourly rule with its own allowed silence per table. 0 alerts across 50 simulated runs on current data. |
