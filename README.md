@@ -24,9 +24,6 @@ Two of my contributions have been reviewed and merged into Microsoft's own [Azur
 
 I came to security from psychology and health care management. I start with what could go wrong for the people involved, then go and look for it in the logs.
 
-> [!NOTE]
-> **Working on now:** dating and re-testing every detection in my lab for the evidence ledger below, starting with DET-LEAVER-02.
-
 ### My first 30 days on your team
 
 | When | What I'd do | What you'd have |
@@ -73,7 +70,6 @@ When did each detection last actually fire in my lab? This table ages on its own
 | Nov 2026 | Leaver account re-enabled (DET-LEAVER-02) | Fired on the re-enable, two minutes before the test account signed in, and showed who re-enabled it. |
 | Nov 2026 | Leaver sign-ins since leave date (INV-03) | Hunting query anchored on each person's leave date, after a suggestion from UriShay (CyberSnap). |
 | Nov 2026 | PHI bulk download (DET-PHI-01) | First version caught 0 of 4 attacker scenarios in the harness. The rewrite catches all 4, and the playbook revoked the test account's sessions 55 minutes after the download with no manual step. |
-| In progress | Binance hack exercise | One detection per attack stage. |
 
 <details>
 <summary><b>See the chain: PHI bulk download, detected and contained</b></summary>
