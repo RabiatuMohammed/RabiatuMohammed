@@ -17,7 +17,7 @@ SecurityEngineers
           Stack  = "Microsoft Sentinel, Defender XDR, Entra ID, KQL",
           Focus  = "Fewer, better alerts, and log sources that actually arrive",
           Base   = "Abuja, Nigeria",
-          OpenTo = "UK, Ireland, Netherlands, Germany, Luxembourg"
+          OpenTo = "Detection engineering roles and contract work"
 ```
 
 Two of my contributions have been reviewed and merged into Microsoft's own [Azure-Sentinel](https://github.com/Azure/Azure-Sentinel) repository: a new hunting query and a MITRE mapping fix.
