@@ -52,10 +52,10 @@ When did each detection last actually fire in my lab? This table ages on its own
 <!-- LEDGER:START -->
 | Detection | Last proven | Age | Status | What happened |
 |---|---|---|---|---|
-| [DET-PHI-01](https://github.com/RabiatuMohammed/sentinel-detections/tree/main/docs/DET-PHI-01) PHI bulk download from an unfamiliar network | 24 Nov 2026 | 12 days | **Current** | Two live runs: alert, incident and sessions revoked with no manual step |
-| [DET-LEAVER-02](https://github.com/RabiatuMohammed/sentinel-detections#catching-the-re-enable-not-just-the-sign-in) Leaver account re-enabled | 01 Nov 2026 | 35 days | **Re-test due** | Fired on the re-enable, two minutes before the test account signed in |
+| [DET-PHI-01](https://github.com/RabiatuMohammed/sentinel-detections/tree/main/docs/DET-PHI-01) PHI bulk download from an unfamiliar network | 24 Nov 2026 | 13 days | **Current** | Two live runs: alert, incident and sessions revoked with no manual step |
+| [DET-LEAVER-02](https://github.com/RabiatuMohammed/sentinel-detections#catching-the-re-enable-not-just-the-sign-in) Leaver account re-enabled | 01 Nov 2026 | 36 days | **Re-test due** | Fired on the re-enable, two minutes before the test account signed in |
 
-<sub>Updated automatically 06 Dec 2026. Current: proven in the last 30 days. Re-test due: 31 to 90. Stale: over 90.</sub>
+<sub>Updated automatically 07 Dec 2026. Current: proven in the last 30 days. Re-test due: 31 to 90. Stale: over 90.</sub>
 <!-- LEDGER:END -->
 
 ### Detection log
