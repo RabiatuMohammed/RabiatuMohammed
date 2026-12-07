@@ -1,8 +1,4 @@
 [
-  {"id": "DET-PHI-01", "name": "PHI bulk download from an unfamiliar network", "proven": "2026-11-24",
-   "what": "Two live runs: alert, incident and sessions revoked with no manual step",
-   "evidence": "https://github.com/RabiatuMohammed/sentinel-detections/tree/main/docs/DET-PHI-01"},
-  {"id": "DET-LEAVER-02", "name": "Leaver account re-enabled", "proven": "2026-11-01",
-   "what": "Fired on the re-enable, two minutes before the test account signed in",
-   "evidence": "https://github.com/RabiatuMohammed/sentinel-detections#catching-the-re-enable-not-just-the-sign-in"}
+  {"id": "DET-PHI-01", "name": "PHI bulk download from an unfamiliar network", "proven": "2026-11-24", "what": "Two live runs: alert, incident and sessions revoked with no manual step", "evidence": "https://github.com/RabiatuMohammed/sentinel-detections/tree/main/docs/DET-PHI-01"},
+  {"id": "DET-LEAVER-02", "name": "Leaver account re-enabled", "proven": "2026-12-04", "what": "Deployed rule raised an incident 30 minutes after a test re-enable, naming both accounts", "evidence": "https://github.com/RabiatuMohammed/sentinel-detections#4-december-2026-the-rule-was-not-running"}
 ]
